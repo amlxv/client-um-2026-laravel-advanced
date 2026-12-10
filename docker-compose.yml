@@ -40,6 +40,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      mailpit:
+        condition: service_started
 
   # The campus calendar the app keeps in sync. A local stand-in that answers slowly, like the real one.
   calendar:
@@ -121,9 +123,10 @@ services:
   # Catches every email the app sends. Read them at http://localhost:8025.
   mailpit:
     image: axllent/mailpit
+    restart: unless-stopped
     ports:
-      - "${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025"
-      - "${FORWARD_MAILPIT_PORT:-1025}:1025"
+      - "127.0.0.1:${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025"
+      - "127.0.0.1:${FORWARD_MAILPIT_PORT:-1025}:1025"
 
 volumes:
   postgres-data:
