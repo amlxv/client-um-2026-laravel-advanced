@@ -16,7 +16,7 @@ class EnsureIdempotency
     {
         $key = $request->header('Idempotency-Key');
 
-        if (! $key || ! $request->isMethod('POST')) {
+        if ($key === null || $key === '' || ! $request->isMethod('POST')) {
             return $next($request);
         }
 
